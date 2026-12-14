@@ -7,7 +7,7 @@
       name="description"
       content="A tiny pixel-art love letter, made with a very big feeling."
     />
-    <meta name="theme-color" content="#fbe8e8" />
+    <meta name="theme-color" content="#f0e2f1" />
     <title>A little something for you</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
@@ -15,38 +15,27 @@
   <body>
     <svg class="wallpaper" aria-hidden="true" focusable="false">
       <defs>
-        <pattern id="pixel-bears" width="144" height="128" patternUnits="userSpaceOnUse">
-          <g fill="#a96977" shape-rendering="crispEdges" opacity=".22">
-            <rect x="44" y="28" width="16" height="16" />
-            <rect x="80" y="28" width="16" height="16" />
-            <rect x="52" y="36" width="36" height="36" />
-            <rect x="56" y="72" width="28" height="22" />
-            <rect x="44" y="74" width="12" height="14" />
-            <rect x="84" y="74" width="12" height="14" />
-            <rect x="52" y="92" width="16" height="12" />
-            <rect x="72" y="92" width="16" height="12" />
-            <rect x="60" y="48" width="4" height="4" fill="#fbe8e8" />
-            <rect x="76" y="48" width="4" height="4" fill="#fbe8e8" />
-            <rect x="64" y="58" width="12" height="8" fill="#fbe8e8" />
-            <rect x="68" y="58" width="4" height="4" fill="#d58c91" />
-          </g>
-          <g fill="#a96977" shape-rendering="crispEdges" opacity=".14" transform="translate(72 64)">
-            <rect x="44" y="28" width="16" height="16" />
-            <rect x="80" y="28" width="16" height="16" />
-            <rect x="52" y="36" width="36" height="36" />
-            <rect x="56" y="72" width="28" height="22" />
-            <rect x="44" y="74" width="12" height="14" />
-            <rect x="84" y="74" width="12" height="14" />
-            <rect x="52" y="92" width="16" height="12" />
-            <rect x="72" y="92" width="16" height="12" />
-            <rect x="60" y="48" width="4" height="4" fill="#fbe8e8" />
-            <rect x="76" y="48" width="4" height="4" fill="#fbe8e8" />
-            <rect x="64" y="58" width="12" height="8" fill="#fbe8e8" />
-            <rect x="68" y="58" width="4" height="4" fill="#d58c91" />
+        <pattern id="pixel-gothic-hearts" width="144" height="128" patternUnits="userSpaceOnUse">
+          <g shape-rendering="crispEdges">
+            <path
+              d="M48 40h12v8h8v-8h12v8h8v12h-8v8h-8v8h-8v-8h-8v-8h-8V48h8z"
+              fill="#432647"
+              opacity=".18"
+            />
+            <path
+              d="M112 24h8v8h8v8h-8v8h-8v-8h-8v-8h8z"
+              fill="#d83d8c"
+              opacity=".2"
+            />
+            <path
+              d="M32 96h8v8h8v8h-8v8h-8v-8h-8v-8h8z"
+              fill="#432647"
+              opacity=".14"
+            />
           </g>
         </pattern>
       </defs>
-      <rect width="100%" height="100%" fill="url(#pixel-bears)" />
+      <rect width="100%" height="100%" fill="url(#pixel-gothic-hearts)" />
     </svg>
 
     <header class="site-header">
@@ -208,7 +197,6 @@
               </p>
               <div class="song-player" id="song-player">
                 <div class="song-details">
-                  <p class="song-kicker">THE SONG I PICKED FOR YOU</p>
                   <h3>Perfect</h3>
                   <p class="song-description">Ed Sheeran · play the video here</p>
                 </div>
@@ -231,15 +219,6 @@
           <div class="section-label"><span>03</span> — THE BIG LITTLE QUESTION</div>
         </div>
         <div class="question-layout">
-          <figure class="question-portrait panel">
-            <img
-              src="pixel-portrait.png"
-              alt="Pixel-art portrait based on the provided photo"
-              width="384"
-              height="404"
-            />
-            <figcaption>A LITTLE PIXEL PORTRAIT</figcaption>
-          </figure>
           <div class="question-card panel">
             <div class="question-art" aria-hidden="true">♡</div>
             <p class="eyebrow">LEVEL 02 · A BRAVE LITTLE ASK</p>
