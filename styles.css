@@ -396,7 +396,7 @@ h1 > span:first-of-type {
 }
 
 .question-section {
-  width: min(100%, 920px);
+  width: min(100%, 520px);
 }
 
 .screen-nav {
