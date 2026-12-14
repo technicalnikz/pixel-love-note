@@ -10,17 +10,88 @@ const questionSection = document.querySelector("#question");
 const screens = [homeScreen, letterSection, letterScreen, questionSection];
 const answerMessage = document.querySelector("#answer-message");
 const questionArt = document.querySelector(".question-art");
+const answerDialog = document.querySelector("#answer-dialog");
+const answerDialogChoice = document.querySelector("#answer-dialog-choice");
+const answerDialogStatus = document.querySelector("#answer-dialog-status");
+const cancelAnswerButton = document.querySelector("#cancel-answer");
+const confirmAnswerButton = document.querySelector("#confirm-answer");
 
-function emailAnswer(answer) {
-  const subject = "A response to your note";
-  const body = `She selected: ${answer}`;
-  const emailUrl = `mailto:technicalnikz03@gmail.com?${new URLSearchParams({
-    subject,
-    body,
-  })}`;
+let selectedAnswer = "";
+let isSendingAnswer = false;
 
-  window.location.href = emailUrl;
-  answerMessage.textContent = "If your email app opens, press Send to share your answer.";
+function confirmAnswer(answer) {
+  selectedAnswer = answer;
+  answerDialogChoice.textContent = `You chose: ${answer}`;
+  answerDialogStatus.textContent = "";
+  answerDialogStatus.hidden = true;
+  answerMessage.textContent = "";
+  confirmAnswerButton.textContent = "CONFIRM & SEND";
+  confirmAnswerButton.disabled = false;
+  cancelAnswerButton.disabled = false;
+  answerDialog.showModal();
+}
+
+async function sendAnswer() {
+  if (isSendingAnswer) {
+    return;
+  }
+
+  isSendingAnswer = true;
+  confirmAnswerButton.disabled = true;
+  cancelAnswerButton.disabled = true;
+  answerDialogStatus.textContent = "Sending your answer...";
+  answerDialogStatus.hidden = false;
+
+  try {
+    const response = await fetch("https://formsubmit.co/ajax/technicalnikz03@gmail.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        _subject: "A response to your note",
+        name: "Kristine Joy Paez",
+        message: `She selected: ${selectedAnswer}`,
+      }),
+    });
+    let result;
+
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error("The email service returned an unreadable response.");
+    }
+
+    if (
+      !response.ok ||
+      !result ||
+      (result.success !== true && result.success !== "true")
+    ) {
+      const serviceMessage =
+        result && typeof result.message === "string" ? ` ${result.message}` : "";
+      throw new Error(
+        `The email service could not send your answer (HTTP ${response.status}).${serviceMessage}`,
+      );
+    }
+
+    answerDialog.close();
+    answerMessage.textContent = "Your answer has been submitted.";
+    if (selectedAnswer === "YES, LET'S SEE") {
+      questionArt.classList.add("celebrate");
+    }
+  } catch (error) {
+    console.error("Could not email the answer.", error);
+    answerDialogStatus.textContent =
+      error instanceof Error
+        ? `Couldn't send your answer. ${error.message}`
+        : "Couldn't send your answer. Please try again.";
+    confirmAnswerButton.textContent = "TRY AGAIN";
+    confirmAnswerButton.disabled = false;
+    cancelAnswerButton.disabled = false;
+  } finally {
+    isSendingAnswer = false;
+  }
 }
 
 function showScreen(nextScreen) {
@@ -59,10 +130,21 @@ document.querySelector("#back-to-letter").addEventListener("click", () => {
 });
 
 yesButton.addEventListener("click", () => {
-  emailAnswer("YES, LET'S SEE");
-  questionArt.classList.add("celebrate");
+  confirmAnswer("YES, LET'S SEE");
 });
 
 notYetButton.addEventListener("click", () => {
-  emailAnswer("I NEED A MOMENT");
+  confirmAnswer("I NEED A MOMENT");
+});
+
+cancelAnswerButton.addEventListener("click", () => {
+  answerDialog.close();
+});
+
+confirmAnswerButton.addEventListener("click", sendAnswer);
+
+answerDialog.addEventListener("cancel", (event) => {
+  if (isSendingAnswer) {
+    event.preventDefault();
+  }
 });

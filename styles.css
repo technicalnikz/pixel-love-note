@@ -673,6 +673,80 @@ h1 > span:first-of-type {
   font-size: 12px;
 }
 
+.answer-dialog {
+  width: min(calc(100% - 32px), 480px);
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  overflow: auto;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+}
+
+.answer-dialog::backdrop {
+  background: rgb(41 40 70 / 72%);
+}
+
+.answer-dialog-card {
+  padding: clamp(24px, 5vw, 36px);
+  background-color: #fff7ed;
+  background-image: radial-gradient(rgb(231 126 152 / 16%) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 2px solid var(--line);
+  box-shadow: 6px 6px 0 #e9c2c7;
+  text-align: center;
+}
+
+.answer-dialog .eyebrow {
+  margin: 0 0 12px;
+  color: var(--rose-dark);
+}
+
+.answer-dialog h2 {
+  margin: 0 0 14px;
+  font-family: var(--pixel);
+  font-size: clamp(20px, 5vw, 27px);
+  letter-spacing: -0.06em;
+  line-height: 1.5;
+}
+
+.answer-dialog-choice {
+  margin: 0 0 12px;
+  color: var(--rose-dark);
+  font-family: var(--pixel);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.answer-dialog-copy {
+  max-width: 360px;
+  margin: 0 auto 20px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.answer-dialog-status {
+  margin: 0 0 16px;
+  color: var(--rose-dark);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.answer-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.answer-dialog-actions .pixel-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+  transform: none;
+}
+
 .site-footer {
   min-height: 70px;
   gap: 18px;
@@ -803,6 +877,10 @@ h1 > span:first-of-type {
 
   .question-copy {
     font-size: 11px;
+  }
+
+  .answer-dialog-actions .pixel-button {
+    flex: 1 1 130px;
   }
 
   .site-footer {

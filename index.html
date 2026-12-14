@@ -242,6 +242,22 @@
           <p class="answer-message" id="answer-message" role="status" aria-live="polite"></p>
         </div>
       </section>
+
+      <dialog class="answer-dialog" id="answer-dialog" aria-labelledby="answer-dialog-title" aria-describedby="answer-dialog-choice answer-dialog-copy">
+        <div class="answer-dialog-card">
+          <p class="eyebrow">ONE LAST CHECK</p>
+          <h2 id="answer-dialog-title">Confirm your answer</h2>
+          <p class="answer-dialog-choice" id="answer-dialog-choice"></p>
+          <p class="answer-dialog-copy" id="answer-dialog-copy">
+            Your choice will be sent to the site owner by email via FormSubmit.
+          </p>
+          <p class="answer-dialog-status" id="answer-dialog-status" role="status" aria-live="polite" hidden></p>
+          <div class="answer-dialog-actions">
+            <button class="pixel-button quiet-button" id="cancel-answer" type="button" autofocus>GO BACK</button>
+            <button class="pixel-button primary-button" id="confirm-answer" type="button">CONFIRM &amp; SEND</button>
+          </div>
+        </div>
+      </dialog>
     </main>
 
     <footer class="site-footer">
