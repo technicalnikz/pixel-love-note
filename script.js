@@ -17,99 +17,79 @@ const cancelAnswerButton = document.querySelector("#cancel-answer");
 const confirmAnswerButton = document.querySelector("#confirm-answer");
 
 let selectedAnswer = "";
-let isSendingAnswer = false;
-let deliveryUncertain = false;
+let isCopyingAnswer = false;
 
 function confirmAnswer(answer) {
   selectedAnswer = answer;
-  deliveryUncertain = false;
   answerDialogChoice.textContent = `You chose: ${answer}`;
   answerDialogStatus.textContent = "";
   answerDialogStatus.hidden = true;
   answerMessage.textContent = "";
-  confirmAnswerButton.textContent = "CONFIRM & SEND";
+  confirmAnswerButton.textContent = "CONFIRM & COPY";
   confirmAnswerButton.disabled = false;
   cancelAnswerButton.disabled = false;
   answerDialog.showModal();
 }
 
-async function sendAnswer() {
-  if (isSendingAnswer) {
-    return;
+async function copyToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch (error) {
+      console.error("Clipboard API failed; trying the browser fallback.", error);
+    }
   }
 
-  if (deliveryUncertain) {
-    answerDialog.close();
-    answerMessage.textContent = "Check your inbox before trying to send your answer again.";
-    return;
-  }
-
-  isSendingAnswer = true;
-  confirmAnswerButton.disabled = true;
-  cancelAnswerButton.disabled = true;
-  answerDialogStatus.textContent = "Sending your answer...";
-  answerDialogStatus.hidden = false;
-  const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 15000);
-  let responseReceived = false;
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  textArea.setAttribute("readonly", "");
+  textArea.style.position = "fixed";
+  textArea.style.left = "-9999px";
+  document.body.append(textArea);
 
   try {
-    const response = await fetch("https://formsubmit.co/ajax/technicalnikz03@gmail.com", {
-      method: "POST",
-      signal: controller.signal,
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        _subject: "A response to your note",
-        name: "Kristine Joy Paez",
-        message: `She selected: ${selectedAnswer}`,
-      }),
-    });
-    responseReceived = true;
-    let result;
-
-    try {
-      result = await response.json();
-    } catch {
-      deliveryUncertain = true;
-      throw new Error("The email service returned an unreadable response.");
+    textArea.focus();
+    textArea.select();
+    const copied =
+      typeof document.execCommand === "function" && document.execCommand("copy");
+    if (!copied) {
+      throw new Error("Clipboard access was blocked by the browser.");
     }
+  } finally {
+    textArea.remove();
+  }
+}
 
-    if (!response.ok) {
-      deliveryUncertain = true;
-    }
+async function copyAnswer() {
+  if (isCopyingAnswer) {
+    return;
+  }
 
-    if (!response.ok || !result || (result.success !== true && result.success !== "true")) {
-      const serviceMessage =
-        result && typeof result.message === "string" ? ` ${result.message}` : "";
-      throw new Error(
-        `The email service could not send your answer (HTTP ${response.status}).${serviceMessage}`,
-      );
-    }
+  isCopyingAnswer = true;
+  confirmAnswerButton.disabled = true;
+  cancelAnswerButton.disabled = true;
+  answerDialogStatus.textContent = "Copying your answer...";
+  answerDialogStatus.hidden = false;
 
+  try {
+    await copyToClipboard(selectedAnswer);
     answerDialog.close();
-    answerMessage.textContent = "Your answer has been submitted.";
+    answerMessage.textContent = "Your answer was copied. Paste it into a message.";
     if (selectedAnswer === "YES, LET'S SEE") {
       questionArt.classList.add("celebrate");
     }
   } catch (error) {
-    console.error("Could not email the answer.", error);
-    if (!responseReceived) {
-      deliveryUncertain = true;
-    }
-    answerDialogStatus.textContent = deliveryUncertain
-      ? "We couldn't confirm delivery. Check your inbox before trying again to avoid duplicates."
-      : error instanceof Error
-        ? `Couldn't send your answer. ${error.message}`
-        : "Couldn't send your answer. Please try again.";
-    confirmAnswerButton.textContent = deliveryUncertain ? "CLOSE" : "TRY AGAIN";
+    console.error("Could not copy the answer.", error);
+    answerDialogStatus.textContent =
+      error instanceof Error
+        ? `Couldn't copy your answer. ${error.message}`
+        : "Couldn't copy your answer. Please try again.";
+    confirmAnswerButton.textContent = "TRY AGAIN";
     confirmAnswerButton.disabled = false;
     cancelAnswerButton.disabled = false;
   } finally {
-    window.clearTimeout(timeoutId);
-    isSendingAnswer = false;
+    isCopyingAnswer = false;
   }
 }
 
@@ -160,10 +140,10 @@ cancelAnswerButton.addEventListener("click", () => {
   answerDialog.close();
 });
 
-confirmAnswerButton.addEventListener("click", sendAnswer);
+confirmAnswerButton.addEventListener("click", copyAnswer);
 
 answerDialog.addEventListener("cancel", (event) => {
-  if (isSendingAnswer) {
+  if (isCopyingAnswer) {
     event.preventDefault();
   }
 });
