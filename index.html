@@ -230,16 +230,27 @@
           <button class="back-button" id="back-to-letter" type="button">← BACK</button>
           <div class="section-label"><span>03</span> — THE BIG LITTLE QUESTION</div>
         </div>
-        <div class="question-card panel">
-          <div class="question-art" aria-hidden="true">♡</div>
-          <p class="eyebrow">LEVEL 02 · A BRAVE LITTLE ASK</p>
-          <h2 id="question-title" tabindex="-1">May I court you?</h2>
-          <p class="question-copy">In a pixel kind of way — with kindness, good conversations, and lots of little reasons to smile.</p>
-          <div class="answer-buttons">
-            <button class="pixel-button primary-button" id="yes-button" type="button">YES, LET'S SEE <span aria-hidden="true">♥</span></button>
-            <button class="pixel-button quiet-button" id="not-yet-button" type="button">I NEED A MOMENT</button>
+        <div class="question-layout">
+          <figure class="question-portrait panel">
+            <img
+              src="pixel-portrait.png"
+              alt="Pixel-art portrait based on the provided photo"
+              width="384"
+              height="404"
+            />
+            <figcaption>A LITTLE PIXEL PORTRAIT</figcaption>
+          </figure>
+          <div class="question-card panel">
+            <div class="question-art" aria-hidden="true">♡</div>
+            <p class="eyebrow">LEVEL 02 · A BRAVE LITTLE ASK</p>
+            <h2 id="question-title" tabindex="-1">May I court you?</h2>
+            <p class="question-copy">In a pixel kind of way — with kindness, good conversations, and lots of little reasons to smile.</p>
+            <div class="answer-buttons">
+              <button class="pixel-button primary-button" id="yes-button" type="button">YES, LET'S SEE <span aria-hidden="true">♥</span></button>
+              <button class="pixel-button quiet-button" id="not-yet-button" type="button">I NEED A MOMENT</button>
+            </div>
+            <p class="answer-message" id="answer-message" role="status" aria-live="polite"></p>
           </div>
-          <p class="answer-message" id="answer-message" role="status" aria-live="polite"></p>
         </div>
       </section>
 
