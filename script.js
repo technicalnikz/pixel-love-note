@@ -9,7 +9,7 @@ const letterScreen = document.querySelector("#letter-copy-screen");
 const questionSection = document.querySelector("#question");
 const screens = [homeScreen, letterSection, letterScreen, questionSection];
 const answerMessage = document.querySelector("#answer-message");
-const questionArt = document.querySelector(".question-art");
+const questionPhoto = document.querySelector(".question-photo");
 const answerDialog = document.querySelector("#answer-dialog");
 const answerDialogChoice = document.querySelector("#answer-dialog-choice");
 const answerDialogStatus = document.querySelector("#answer-dialog-status");
@@ -77,7 +77,7 @@ async function copyAnswer() {
     answerDialog.close();
     answerMessage.textContent = "Your answer was copied. Paste it into a message.";
     if (selectedAnswer === "YES, LET'S SEE") {
-      questionArt.classList.add("celebrate");
+      questionPhoto.classList.add("celebrate");
     }
   } catch (error) {
     console.error("Could not copy the answer.", error);
